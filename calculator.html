@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EcoGuard - Calculator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --primary: #0a7d4f;
+  --primary-light: #1dbf73;
+  --secondary: #054a29;
+  --text: #333;
+  --light-text: #f8f9fa;
+  --bg: #f4fff6;
+  --card-bg: #ffffff;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --transition: all 0.3s ease;
+}
+
+[data-theme="dark"] {
+  --primary: #1dbf73;
+  --primary-light: #2cd584;
+  --secondary: #054a29;
+  --text: #f8f9fa;
+  --light-text: #333;
+  --bg: #0a1f14;
+  --card-bg: #0d2919;
+  --shadow: rgba(0, 0, 0, 0.3);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', Arial, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  scroll-behavior: smooth;
+  transition: var(--transition);
+  overflow-x: hidden;
+}
+
+/* NAVBAR */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: var(--primary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  z-index: 1000;
+  color: var(--light-text);
+  box-shadow: 0 2px 10px var(--shadow);
+  transition: var(--transition);
+}
+
+nav.scrolled {
+  padding: 10px 30px;
+  background: var(--secondary);
+}
+
+nav .logo {
+  font-weight: bold;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+}
+
+nav .logo i {
+  margin-right: 10px;
+}
+
+nav .nav-links {
+  display: flex;
+}
+
+nav a {
+  color: var(--light-text);
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 500;
+  position: relative;
+  transition: var(--transition);
+}
+
+nav a.active {
+  color: #ffd700;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background-color: var(--primary-light);
+  transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+nav .theme-toggle {
+  background: none;
+  border: none;
+  color: var(--light-text);
+  font-size: 1.2rem;
+  cursor: pointer;
+  margin-left: 20px;
+  transition: var(--transition);
+}
+
+nav .theme-toggle:hover {
+  transform: rotate(180deg);
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: var(--light-text);
+  margin: 3px 0;
+  transition: 0.3s;
+}
+
+.calculator-hero {
+  min-height: 60vh;
+  background: linear-gradient(135deg, #0a7d4f, #1dbf73);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.calculator-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('https://picsum.photos/seed/calculator/1920/1080.jpg');
+  background-size: cover;
+  opacity: 0.2;
+  animation: zoomIn 10s ease-in-out infinite alternate;
+}
+
+@keyframes zoomIn {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); }
+}
+
+.calculator-title {
+  font-size: 4rem;
+  color: white;
+  text-align: center;
+  z-index: 1;
+  animation: slideInDown 1s ease;
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.calculator-container {
+  padding: 80px 10%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.calculator-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: start;
+}
+
+.calculator-form {
+  background: var(--card-bg);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.calculator-form h2 {
+  color: var(--primary);
+  margin-bottom: 30px;
+  font-size: 2rem;
+}
+
+.form-group {
+  margin-bottom: 25px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.form-group input[type="number"],
+.form-group input[type="range"],
+.form-group select {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.range-value {
+  text-align: center;
+  margin-top: 5px;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+.calculate-btn {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-top: 20px;
+}
+
+.calculate-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.results-panel {
+  background: var(--card-bg);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+}
+
+.results-panel h2 {
+  color: var(--primary);
+  margin-bottom: 30px;
+  font-size: 2rem;
+}
+
+.result-item {
+  padding: 20px;
+  background: var(--bg);
+  border-radius: 15px;
+  margin-bottom: 20px;
+  display: none;
+  animation: fadeInUp 0.5s ease;
+}
+
+.result-item.show {
+  display: block;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.result-label {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.result-value {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: var(--primary-light);
+  margin-bottom: 10px;
+}
+
+.result-comparison {
+  font-size: 0.9rem;
+  color: #999;
+}
+
+.tips-section {
+  margin-top: 40px;
+}
+
+.tips-section h3 {
+  color: var(--primary);
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+}
+
+.tip-item {
+  display: flex;
+  align-items: start;
+  margin-bottom: 15px;
+  padding: 15px;
+  background: var(--bg);
+  border-radius: 10px;
+}
+
+.tip-icon {
+  color: var(--primary-light);
+  margin-right: 15px;
+  font-size: 1.2rem;
+  margin-top: 2px;
+}
+
+.tip-text {
+  flex: 1;
+  line-height: 1.6;
+}
+
+.visual-comparison {
+  margin-top: 50px;
+  background: var(--card-bg);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.visual-comparison h2 {
+  color: var(--primary);
+  margin-bottom: 30px;
+  font-size: 2rem;
+  text-align: center;
+}
+
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+}
+
+.comparison-item {
+  text-align: center;
+  padding: 20px;
+  background: var(--bg);
+  border-radius: 15px;
+  transition: var(--transition);
+}
+
+.comparison-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.comparison-icon {
+  font-size: 3rem;
+  color: var(--primary-light);
+  margin-bottom: 15px;
+}
+
+.comparison-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.comparison-label {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.impact-meter {
+  margin-top: 30px;
+  background: var(--bg);
+  padding: 30px;
+  border-radius: 15px;
+}
+
+.meter-label {
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: var(--text);
+}
+
+.meter-bar {
+  height: 30px;
+  background: #e0e0e0;
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+}
+
+.meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4CAF50, #FFC107, #FF5722);
+  width: 0%;
+  transition: width 1s ease;
+  border-radius: 15px;
+}
+
+.meter-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* FOOTER */
+footer {
+  background: var(--secondary);
+  color: var(--light-text);
+  text-align: center;
+  padding: 30px 20px;
+  margin-top: 80px;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.footer-section {
+  flex: 1;
+  min-width: 200px;
+  margin: 20px;
+  text-align: left;
+}
+
+.footer-section h3 {
+  margin-bottom: 15px;
+  color: var(--primary-light);
+}
+
+.footer-section ul {
+  list-style: none;
+}
+
+.footer-section ul li {
+  margin-bottom: 10px;
+}
+
+.footer-section ul li a {
+  color: var(--light-text);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.footer-section ul li a:hover {
+  color: var(--primary-light);
+}
+
+.social-icons {
+  display: flex;
+  margin-top: 15px;
+}
+
+.social-icons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  margin-right: 10px;
+  color: var(--light-text);
+  transition: var(--transition);
+}
+
+.social-icons a:hover {
+  background: var(--primary-light);
+}
+
+.copyright {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* SCROLL BUTTON */
+#topBtn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: var(--primary);
+  color: var(--light-text);
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: none;
+  font-size: 1.2rem;
+  transition: var(--transition);
+  box-shadow: 0 4px 10px var(--shadow);
+  z-index: 999;
+}
+
+#topBtn:hover {
+  background: var(--primary-light);
+  transform: translateY(-5px);
+}
+
+/* RESPONSIVE */
+@media screen and (max-width: 768px) {
+  nav .nav-links {
+    display: none;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    background: var(--primary);
+    flex-direction: column;
+    padding: 20px;
+  }
+  
+  nav .nav-links.active {
+    display: flex;
+  }
+  
+  nav .nav-links a {
+    margin: 10px 0;
+  }
+  
+  .hamburger {
+    display: flex;
+  }
+  
+  .calculator-title {
+    font-size: 2.5rem;
+  }
+  
+  .calculator-wrapper {
+    grid-template-columns: 1fr;
+  }
+  
+  .footer-content {
+    flex-direction: column;
+  }
+  
+  .footer-section {
+    text-align: center;
+  }
+}
+</style>
+</head>
+<body>
+<nav id="navbar">
+  <div class="logo">
+    <i class="fas fa-leaf"></i>
+    EcoGuard
+  </div>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="problem.html">Problem</a>
+    <a href="impact.html">Impact</a>
+    <a href="solution.html">Solutions</a>
+    <a href="calculator.html" class="active">Calculator</a>
+    <a href="action.html">Action</a>
+  </div>
+  <button class="theme-toggle" id="themeToggle">
+    <i class="fas fa-moon"></i>
+  </button>
+  <div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</nav>
+
+<section class="calculator-hero">
+  <h1 class="calculator-title">Plastic Footprint Calculator</h1>
+</section>
+
+<div class="calculator-container">
+  <div class="calculator-wrapper">
+    <div class="calculator-form">
+      <h2>Calculate Your Impact</h2>
+      
+      <div class="form-group">
+        <label for="bottles">Plastic Bottles (per week)</label>
+        <input type="range" id="bottles" min="0" max="50" value="5" oninput="updateRangeValue('bottles')">
+        <div class="range-value" id="bottles-value">5</div>
+      </div>
+      
+      <div class="form-group">
+        <label for="bags">Plastic Bags (per week)</label>
+        <input type="range" id="bags" min="0" max="50" value="10" oninput="updateRangeValue('bags')">
+        <div class="range-value" id="bags-value">10</div>
+      </div>
+      
+      <div class="form-group">
+        <label for="containers">Food Containers (per week)</label>
+        <input type="range" id="containers" min="0" max="30" value="3" oninput="updateRangeValue('containers')">
+        <div class="range-value" id="containers-value">3</div>
+      </div>
+      
+      <div class="form-group">
+        <label for="straws">Plastic Straws (per week)</label>
+        <input type="range" id="straws" min="0" max="50" value="5" oninput="updateRangeValue('straws')">
+        <div class="range-value" id="straws-value">5</div>
+      </div>
+      
+      <div class="form-group">
+        <label for="utensils">Plastic Utensils (per week)</label>
+        <input type="range" id="utensils" min="0" max="50" value="7" oninput="updateRangeValue('utensils')">
+        <div class="range-value" id="utensils-value">7</div>
+      </div>
+      
+      <div class="form-group">
+        <label for="household">Household Items (per month)</label>
+        <select id="household">
+          <option value="low">Low (1-3 items)</option>
+          <option value="medium" selected>Medium (4-7 items)</option>
+          <option value="high">High (8+ items)</option>
+        </select>
+      </div>
+      
+      <button class="calculate-btn" onclick="calculateFootprint()">
+        <i class="fas fa-calculator"></i> Calculate My Footprint
+      </button>
+    </div>
+    
+    <div class="results-panel">
+      <h2>Your Results</h2>
+      
+      <div id="results-placeholder" style="text-align: center; padding: 40px; color: #999;">
+        <i class="fas fa-chart-line" style="font-size: 3rem; margin-bottom: 20px;"></i>
+        <p>Complete the form to see your plastic footprint</p>
+      </div>
+      
+      <div class="result-item" id="annual-weight">
+        <div class="result-label">Annual Plastic Usage</div>
+        <div class="result-value" id="weight-value">0 kg</div>
+        <div class="result-comparison">Equivalent to <span id="weight-comparison">0</span> plastic bottles</div>
+      </div>
+      
+      <div class="result-item" id="co2-emissions">
+        <div class="result-label">CO2 Emissions</div>
+        <div class="result-value" id="co2-value">0 kg</div>
+        <div class="result-comparison">Same as driving <span id="co2-comparison">0</span> km</div>
+      </div>
+      
+      <div class="result-item" id="marine-impact">
+        <div class="result-label">Marine Impact Risk</div>
+        <div class="result-value" id="marine-value">Low</div>
+        <div class="result-comparison">Your waste could harm <span id="marine-comparison">0</span> marine animals</div>
+      </div>
+      
+      <div class="tips-section">
+        <h3>Reduction Tips</h3>
+        <div id="tips-container">
+          <!-- Tips will be dynamically added here -->
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="visual-comparison">
+    <h2>Visual Impact Comparison</h2>
+    <div class="comparison-grid">
+      <div class="comparison-item">
+        <i class="fas fa-weight comparison-icon"></i>
+        <div class="comparison-value" id="weight-visual">0 kg</div>
+        <div class="comparison-label">Weight Per Year</div>
+      </div>
+      <div class="comparison-item">
+        <i class="fas fa-car comparison-icon"></i>
+        <div class="comparison-value" id="car-visual">0 km</div>
+        <div class="comparison-label">Car Equivalent</div>
+      </div>
+      <div class="comparison-item">
+        <i class="fas fa-tree comparison-icon"></i>
+        <div class="comparison-value" id="tree-visual">0</div>
+        <div class="comparison-label">Trees to Offset</div>
+      </div>
+      <div class="comparison-item">
+        <i class="fas fa-fish comparison-icon"></i>
+        <div class="comparison-value" id="fish-visual">0</div>
+        <div class="comparison-label">Marine Animals at Risk</div>
+      </div>
+    </div>
+    
+    <div class="impact-meter">
+      <div class="meter-label">Your Environmental Impact Level</div>
+      <div class="meter-bar">
+        <div class="meter-fill" id="impact-meter-fill">
+          <div class="meter-text" id="impact-meter-text">0%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>About EcoGuard</h3>
+      <p>We're dedicated to reducing plastic pollution and protecting our environment through education and action.</p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="problem.html">Problem</a></li>
+        <li><a href="impact.html">Impact</a></li>
+        <li><a href="solution.html">Solutions</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h3>Resources</h3>
+      <ul>
+        <li><a href="#">Research</a></li>
+        <li><a href="#">Guides</a></li>
+        <li><a href="#">Events</a></li>
+        <li><a href="#">Partners</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h3>Contact</h3>
+      <p><i class="fas fa-envelope"></i> info@ecoguard.org</p>
+      <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+      <p><i class="fas fa-map-marker-alt"></i> 123 Green Street, Eco City</p>
+    </div>
+  </div>
+  <div class="copyright">
+    &copy; 2025 EcoGuard | Built for Digital Fest | All Rights Reserved
+  </div>
+</footer>
+
+<button id="topBtn" onclick="window.scrollTo(0,0)">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+// Theme Toggle
+const themeToggle = document.getElementById('themeToggle');
+const body = document.body;
+const themeIcon = themeToggle.querySelector('i');
+
+// Check for saved theme preference
+const currentTheme = localStorage.getItem('theme') || 'light';
+if (currentTheme === 'dark') {
+  body.setAttribute('data-theme', 'dark');
+  themeIcon.classList.replace('fa-moon', 'fa-sun');
+}
+
+themeToggle.addEventListener('click', () => {
+  if (body.getAttribute('data-theme') === 'dark') {
+    body.removeAttribute('data-theme');
+    themeIcon.classList.replace('fa-sun', 'fa-moon');
+    localStorage.setItem('theme', 'light');
+  } else {
+    body.setAttribute('data-theme', 'dark');
+    themeIcon.classList.replace('fa-moon', 'fa-sun');
+    localStorage.setItem('theme', 'dark');
+  }
+});
+
+// Mobile Navigation
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+
+hamburger.addEventListener('click', () => {
+  navLinks.classList.toggle('active');
+});
+
+// Navbar scroll effect
+window.addEventListener('scroll', () => {
+  const navbar = document.getElementById('navbar');
+  if (window.scrollY > 50) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+  
+  // Show/hide scroll to top button
+  const topBtn = document.getElementById('topBtn');
+  if (window.scrollY > 300) {
+    topBtn.style.display = 'block';
+  } else {
+    topBtn.style.display = 'none';
+  }
+});
+
+// Update range value display
+function updateRangeValue(id) {
+  const input = document.getElementById(id);
+  const valueDisplay = document.getElementById(id + '-value');
+  valueDisplay.textContent = input.value;
+}
+
+// Calculate plastic footprint
+function calculateFootprint() {
+  // Get input values
+  const bottles = parseInt(document.getElementById('bottles').value);
+  const bags = parseInt(document.getElementById('bags').value);
+  const containers = parseInt(document.getElementById('containers').value);
+  const straws = parseInt(document.getElementById('straws').value);
+  const utensils = parseInt(document.getElementById('utensils').value);
+  const household = document.getElementById('household').value;
+  
+  // Calculate weekly weight in grams
+  const bottleWeight = bottles * 25; // 25g per bottle
+  const bagWeight = bags * 5; // 5g per bag
+  const containerWeight = containers * 20; // 20g per container
+  const strawWeight = straws * 0.5; // 0.5g per straw
+  const utensilWeight = utensils * 10; // 10g per utensil set
+  
+  // Household items (monthly to weekly)
+  let householdWeight = 0;
+  if (household === 'low') householdWeight = 50 / 4; // 50g per month
+  else if (household === 'medium') householdWeight = 150 / 4; // 150g per month
+  else householdWeight = 300 / 4; // 300g per month
+  
+  const weeklyWeight = (bottleWeight + bagWeight + containerWeight + strawWeight + utensilWeight + householdWeight) / 1000; // Convert to kg
+  const annualWeight = weeklyWeight * 52;
+  
+  // Calculate CO2 emissions (2.5kg CO2 per 1kg plastic)
+  const co2Emissions = annualWeight * 2.5;
+  
+  // Calculate marine impact (1 animal harmed per 5kg)
+  const marineAnimals = Math.round(annualWeight / 5);
+  
+  // Hide placeholder
+  document.getElementById('results-placeholder').style.display = 'none';
+  
+  // Update results with animation
+  setTimeout(() => {
+    // Annual weight
+    document.getElementById('annual-weight').classList.add('show');
+    document.getElementById('weight-value').textContent = annualWeight.toFixed(1) + ' kg';
+    document.getElementById('weight-comparison').textContent = Math.round(annualWeight / 0.025);
+    
+    // CO2 emissions
+    document.getElementById('co2-emissions').classList.add('show');
+    document.getElementById('co2-value').textContent = co2Emissions.toFixed(1) + ' kg';
+    document.getElementById('co2-comparison').textContent = Math.round(co2Emissions * 4); // 4km per kg CO2
+    
+    // Marine impact
+    document.getElementById('marine-impact').classList.add('show');
+    let impactLevel = 'Low';
+    if (annualWeight > 50) impactLevel = 'High';
+    else if (annualWeight > 25) impactLevel = 'Medium';
+    document.getElementById('marine-value').textContent = impactLevel;
+    document.getElementById('marine-comparison').textContent = marineAnimals;
+    
+    // Update visual comparison
+    document.getElementById('weight-visual').textContent = annualWeight.toFixed(1) + ' kg';
+    document.getElementById('car-visual').textContent = Math.round(co2Emissions * 4) + ' km';
+    document.getElementById('tree-visual').textContent = Math.round(annualWeight / 20); // 1 tree per 20kg
+    document.getElementById('fish-visual').textContent = marineAnimals;
+    
+    // Update impact meter
+    const impactPercentage = Math.min(100, (annualWeight / 100) * 100);
+    document.getElementById('impact-meter-fill').style.width = impactPercentage + '%';
+    document.getElementById('impact-meter-text').textContent = Math.round(impactPercentage) + '%';
+    
+    // Generate tips
+    generateTips(bottles, bags, containers, straws, utensils);
+  }, 300);
+}
+
+// Generate personalized tips
+function generateTips(bottles, bags, containers, straws, utensils) {
+  const tipsContainer = document.getElementById('tips-container');
+  tipsContainer.innerHTML = '';
+  
+  const tips = [];
+  
+  if (bottles > 3) {
+    tips.push({
+      icon: 'fa-bottle-water',
+      text: 'Switch to a reusable water bottle to save ' + (bottles * 52) + ' bottles per year'
+    });
+  }
+  
+  if (bags > 5) {
+    tips.push({
+      icon: 'fa-shopping-bag',
+      text: 'Use reusable shopping bags to eliminate ' + (bags * 52) + ' plastic bags annually'
+    });
+  }
+  
+  if (containers > 2) {
+    tips.push({
+      icon: 'fa-box',
+      text: 'Bring your own containers for takeout to reduce food container waste'
+    });
+  }
+  
+  if (straws > 2) {
+    tips.push({
+      icon: 'fa-glass-martini-alt',
+      text: 'Say no to plastic straws or use reusable alternatives like metal or bamboo'
+    });
+  }
+  
+  if (utensils > 4) {
+    tips.push({
+      icon: 'fa-utensils',
+      text: 'Carry a reusable utensil set to avoid single-use cutlery'
+    });
+  }
+  
+  tips.forEach(tip => {
+    const tipItem = document.createElement('div');
+    tipItem.className = 'tip-item';
+    tipItem.innerHTML = `
+      <i class="fas ${tip.icon} tip-icon"></i>
+      <div class="tip-text">${tip.text}</div>
+    `;
+    tipsContainer.appendChild(tipItem);
+  });
+}
+
+// Smooth scrolling for navigation links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({
+        behavior: 'smooth'
+      });
+    }
+    
+    // Close mobile menu if open
+    navLinks.classList.remove('active');
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EcoGuard - Solutions</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --primary: #0a7d4f;
+  --primary-light: #1dbf73;
+  --secondary: #054a29;
+  --text: #333;
+  --light-text: #f8f9fa;
+  --bg: #f4fff6;
+  --card-bg: #ffffff;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --transition: all 0.3s ease;
+}
+
+[data-theme="dark"] {
+  --primary: #1dbf73;
+  --primary-light: #2cd584;
+  --secondary: #054a29;
+  --text: #f8f9fa;
+  --light-text: #333;
+  --bg: #0a1f14;
+  --card-bg: #0d2919;
+  --shadow: rgba(0, 0, 0, 0.3);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', Arial, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  scroll-behavior: smooth;
+  transition: var(--transition);
+  overflow-x: hidden;
+}
+
+/* NAVBAR */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: var(--primary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  z-index: 1000;
+  color: var(--light-text);
+  box-shadow: 0 2px 10px var(--shadow);
+  transition: var(--transition);
+}
+
+nav.scrolled {
+  padding: 10px 30px;
+  background: var(--secondary);
+}
+
+nav .logo {
+  font-weight: bold;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+}
+
+nav .logo i {
+  margin-right: 10px;
+}
+
+nav .nav-links {
+  display: flex;
+}
+
+nav a {
+  color: var(--light-text);
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 500;
+  position: relative;
+  transition: var(--transition);
+}
+
+nav a.active {
+  color: #ffd700;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background-color: var(--primary-light);
+  transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+nav .theme-toggle {
+  background: none;
+  border: none;
+  color: var(--light-text);
+  font-size: 1.2rem;
+  cursor: pointer;
+  margin-left: 20px;
+  transition: var(--transition);
+}
+
+nav .theme-toggle:hover {
+  transform: rotate(180deg);
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: var(--light-text);
+  margin: 3px 0;
+  transition: 0.3s;
+}
+
+.solution-hero {
+  min-height: 60vh;
+  background: linear-gradient(135deg, #0a7d4f, #1dbf73);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.solution-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('https://picsum.photos/seed/solutions/1920/1080.jpg');
+  background-size: cover;
+  opacity: 0.2;
+  animation: zoomIn 10s ease-in-out infinite alternate;
+}
+
+@keyframes zoomIn {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); }
+}
+
+.solution-title {
+  font-size: 4rem;
+  color: white;
+  text-align: center;
+  z-index: 1;
+  animation: slideInDown 1s ease;
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.solutions-container {
+  padding: 80px 10%;
+}
+
+.solution-tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 50px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tab-btn {
+  padding: 12px 30px;
+  background: var(--card-bg);
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  border-radius: 25px;
+  cursor: pointer;
+  transition: var(--transition);
+  font-weight: 500;
+}
+
+.tab-btn.active {
+  background: var(--primary);
+  color: white;
+}
+
+.tab-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.tab-content {
+  display: none;
+  animation: fadeIn 0.5s ease;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.solution-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.solution-card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.solution-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(to right, var(--primary), var(--primary-light));
+}
+
+.solution-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.solution-icon {
+  font-size: 3rem;
+  color: var(--primary-light);
+  margin-bottom: 20px;
+}
+
+.solution-card h3 {
+  font-size: 1.5rem;
+  color: var(--primary);
+  margin-bottom: 15px;
+}
+
+.solution-card p {
+  color: var(--text);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.solution-action {
+  display: inline-block;
+  padding: 10px 20px;
+  background: var(--primary);
+  color: white;
+  border-radius: 20px;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.solution-action:hover {
+  background: var(--primary-light);
+  transform: translateX(5px);
+}
+
+.implementation-steps {
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  padding: 80px 10%;
+  margin-top: 80px;
+}
+
+.steps-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  margin-bottom: 40px;
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: all 0.5s ease;
+}
+
+.step.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.step-number {
+  width: 60px;
+  height: 60px;
+  background: var(--primary);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-right: 30px;
+  flex-shrink: 0;
+}
+
+.step-content {
+  flex: 1;
+}
+
+.step-content h3 {
+  font-size: 1.3rem;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.step-content p {
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.success-stories {
+  padding: 80px 10%;
+  background: var(--card-bg);
+}
+
+.stories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-top: 50px;
+}
+
+.story-card {
+  background: var(--bg);
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.story-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.story-icon {
+  font-size: 3rem;
+  color: var(--primary-light);
+  margin-bottom: 20px;
+}
+
+.story-card h3 {
+  font-size: 1.3rem;
+  color: var(--primary);
+  margin-bottom: 15px;
+}
+
+.story-card p {
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.story-stats {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.story-stat {
+  text-align: center;
+}
+
+.story-stat-number {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--primary-light);
+}
+
+.story-stat-label {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* FOOTER */
+footer {
+  background: var(--secondary);
+  color: var(--light-text);
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.footer-section {
+  flex: 1;
+  min-width: 200px;
+  margin: 20px;
+  text-align: left;
+}
+
+.footer-section h3 {
+  margin-bottom: 15px;
+  color: var(--primary-light);
+}
+
+.footer-section ul {
+  list-style: none;
+}
+
+.footer-section ul li {
+  margin-bottom: 10px;
+}
+
+.footer-section ul li a {
+  color: var(--light-text);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.footer-section ul li a:hover {
+  color: var(--primary-light);
+}
+
+.social-icons {
+  display: flex;
+  margin-top: 15px;
+}
+
+.social-icons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  margin-right: 10px;
+  color: var(--light-text);
+  transition: var(--transition);
+}
+
+.social-icons a:hover {
+  background: var(--primary-light);
+}
+
+.copyright {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* SCROLL BUTTON */
+#topBtn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: var(--primary);
+  color: var(--light-text);
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: none;
+  font-size: 1.2rem;
+  transition: var(--transition);
+  box-shadow: 0 4px 10px var(--shadow);
+  z-index: 999;
+}
+
+#topBtn:hover {
+  background: var(--primary-light);
+  transform: translateY(-5px);
+}
+
+/* RESPONSIVE */
+@media screen and (max-width: 768px) {
+  nav .nav-links {
+    display: none;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    background: var(--primary);
+    flex-direction: column;
+    padding: 20px;
+  }
+  
+  nav .nav-links.active {
+    display: flex;
+  }
+  
+  nav .nav-links a {
+    margin: 10px 0;
+  }
+  
+  .hamburger {
+    display: flex;
+  }
+  
+  .solution-title {
+    font-size: 2.5rem;
+  }
+  
+  .step {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .step-number {
+    margin-right: 0;
+    margin-bottom: 20px;
+  }
+  
+  .footer-content {
+    flex-direction: column;
+  }
+  
+  .footer-section {
+    text-align: center;
+  }
+}
+</style>
+</head>
+<body>
+<nav id="navbar">
+  <div class="logo">
+    <i class="fas fa-leaf"></i>
+    EcoGuard
+  </div>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="problem.html">Problem</a>
+    <a href="impact.html">Impact</a>
+    <a href="solution.html" class="active">Solutions</a>
+    <a href="calculator.html">Calculator</a>
+    <a href="action.html">Action</a>
+  </div>
+  <button class="theme-toggle" id="themeToggle">
+    <i class="fas fa-moon"></i>
+  </button>
+  <div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</nav>
+
+<section class="solution-hero">
+  <h1 class="solution-title">Innovative Solutions for a Plastic-Free Future</h1>
+</section>
+
+<div class="solutions-container">
+  <div class="solution-tabs">
+    <button class="tab-btn active" onclick="showTab('individual')">Individual Actions</button>
+    <button class="tab-btn" onclick="showTab('community')">Community Initiatives</button>
+    <button class="tab-btn" onclick="showTab('technology')">Technology & Innovation</button>
+    <button class="tab-btn" onclick="showTab('policy')">Policy & Governance</button>
+  </div>
+
+  <div id="individual" class="tab-content active">
+    <div class="solution-grid">
+      <div class="solution-card">
+        <i class="fas fa-shopping-bag solution-icon"></i>
+        <h3>Reusable Shopping Bags</h3>
+        <p>Switch to reusable cloth or canvas bags for shopping. One reusable bag can eliminate 500+ plastic bags per year.</p>
+        <a href="#" class="solution-action">Learn More →</a>
+      </div>
+      <div class="solution-card">
+        <i class="fas fa-bottle-water solution-icon"></i>
+        <h3>Refillable Water Bottles</h3>
+        <p>Use stainless steel or glass water bottles. Save 156 plastic bottles annually per person.</p>
+        <a href="#" class="solution-action">Find Refill Stations →</a>
+      </div>
+      <div class="solution-card">
+        <i class="fas fa-coffee solution-icon"></i>
+        <h3>Reusable Coffee Cups</h3>
+        <p>Bring your own cup to coffee shops. Many offer discounts for reusable containers.</p>
+        <a href="#" class="solution-action">Partner Cafes →</a>
+      </div>
+      <div class="solution-card">
+        <i class="fas fa-utensils solution-icon"></i>
+        <h3>Sustainable Food Storage</h3>
+        <p>Use glass containers, beeswax wraps, or silicone bags instead of plastic wrap and bags.</p>
+        <a href="#" class="solution-action">DIY Guides →</a>
+      </div>
+      <div class="solution-card">
+        <i class="fas fa-seedling solution-icon"></i>
+        <h3>Plastic-Free Products</h3>
+        <p>Choose bamboo toothbrushes, solid shampoo bars, and plastic-free toiletries.</p>
+        <a href="#" class="solution-action">Shop Sustainable →</a>
+      </div>
+      <div class="solution-card">
+        <i class="fas fa-recycle solution-icon"></i>
+        <h3>Proper Recycling</h3>
+        <p>Learn proper recycling techniques and support circular economy initiatives.</p>
+        <a href="#" class="solution-action">Recycling Guide →</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="community" class="tab-content">
+    <div class="solution-grid">
+      <div class="solution-card">
+        <i class="fas fa-users solution-icon"></i>
+        <h3>Beach Cleanup Events</h3>
+        <p>Organize or join local beach and river cleanup events to remove plastic from waterways.</p>
+        <a href="#" class="solution-action">Join Cleanup →</a>
+      </div>
+      <div class="solution-card">
+        <i class="fas fa-store solution-icon"></i>
+        <h3>Plastic-Free Markets</h3>
+        <p>Support farmers' markets and zero-waste stores that offer package-free options.</p>
+        <a href="#" class="solution-action">Find Locations →</a>
+      </div>
+      <div class="solution-card">
+        <i class="fas fa-graduation-cap solution-icon"></i>
+        <h3>Educational Workshops</h3>
+        <p>Host workshops to teach community members about plastic reduction strategies.</p>
+        <a href="#" class="solution-action">Start Workshop →</a>
+      </div>
+      <div class="solution-card">
+        <i class="fas fa-hands-helping solution-icon"></i>
+        <h3>Neighborhood Initiatives</h3>
+        <p>Create local plastic-free challenges and share success stories with neighbors.</p>
+        <a href="#" class="solution-action">Start Challenge →</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="technology" class="tab-content">
+    <div class="solution-grid">
+      <div class="solution-card">
+        <i class="fas fa-flask solution-icon"></i>
+        <h3>Biodegradable Materials</h3>
+        <p>Support companies developing plant-based plastics that decompose naturally.</p>
+        <a href="#" class="solution-action">Research →</a>
+      </div>
+      <div class="solution-card">
+        <i class="fas fa-water solution-icon"></i>
+        <h3>Ocean Cleanup Technology</h3>
+        <p>Advanced systems to remove plastic from oceans using floating barriers.</p>
+        <a href="#" class="solution-action">Learn More →</a>
+      </div>
+      <div class="solution-card">
+        <i class="fas fa-robot solution-icon"></i>
+        <h3>AI Sorting Systems</h3>
+        <p>Artificial intelligence for more efficient plastic sorting and recycling.</p>
+        <a href="#" class="solution-action">Explore Tech →</a>
+      </div>
+      <div class="solution-card">
+        <i class="fas fa-microscope solution-icon"></i>
+        <h3>Plastic-Eating Bacteria</h3>
+        <p>Scientific research on microorganisms that can break down plastic waste.</p>
+        <a href="#" class="solution-action">Read Research →</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="policy" class="tab-content">
+    <div class="solution-grid">
+      <div class="solution-card">
+        <i class="fas fa-ban solution-icon"></i>
+        <h3>Single-Use Plastic Bans</h3>
+        <p>Advocate for legislation banning single-use plastics like straws, bags, and cutlery.</p>
+        <a href="#" class="solution-action">Support Bills →</a>
+      </div>
+      <div class="solution-card">
+        <i class="fas fa-coins solution-icon"></i>
+        <h3>Plastic Taxes</h3>
+        <p>Support taxes on plastic production to fund cleanup and recycling programs.</p>
+        <a href="#" class="solution-action">Learn More →</a>
+      </div>
+      <div class="solution-card">
+        <i class="fas fa-balance-scale solution-icon"></i>
+        <h3>Extended Producer Responsibility</h3>
+        <p>Hold manufacturers responsible for the entire lifecycle of their plastic products.</p>
+        <a href="#" class="solution-action">Advocate →</a>
+      </div>
+      <div class="solution-card">
+        <i class="fas fa-globe solution-icon"></i>
+        <h3>International Agreements</h3>
+        <p>Support global treaties to address plastic pollution across borders.</p>
+        <a href="#" class="solution-action">Take Action →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="implementation-steps">
+  <h2 style="text-align: center; font-size: 2.5rem; color: var(--primary); margin-bottom: 50px;">How to Implement Solutions</h2>
+  <div class="steps-container">
+    <div class="step">
+      <div class="step-number">1</div>
+      <div class="step-content">
+        <h3>Assess Your Impact</h3>
+        <p>Calculate your current plastic footprint using our calculator to identify areas for improvement.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-number">2</div>
+      <div class="step-content">
+        <h3>Start Small</h3>
+        <p>Begin with easy changes like reusable bags and water bottles before tackling bigger challenges.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-number">3</div>
+      <div class="step-content">
+        <h3>Educate Others</h3>
+        <p>Share your journey with friends, family, and social media to inspire collective action.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-number">4</div>
+      <div class="step-content">
+        <h3>Support Systemic Change</h3>
+        <p>Vote for environmentally conscious policies and support businesses with sustainable practices.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-number">5</div>
+      <div class="step-content">
+        <h3>Innovate and Create</h3>
+        <p>Develop new solutions or adapt existing ones to your local context and needs.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="success-stories">
+  <h2 style="text-align: center; font-size: 2.5rem; color: var(--primary); margin-bottom: 20px;">Success Stories</h2>
+  <div class="stories-grid">
+    <div class="story-card">
+      <i class="fas fa-city story-icon"></i>
+      <h3>San Francisco's Plastic Ban</h3>
+      <p>First US city to ban plastic bags, reducing waste by 1.6 million tons annually.</p>
+      <div class="story-stats">
+        <div class="story-stat">
+          <div class="story-stat-number">91%</div>
+          <div class="story-stat-label">Reduction</div>
+        </div>
+        <div class="story-stat">
+          <div class="story-stat-number">2007</div>
+          <div class="story-stat-label">Year Started</div>
+        </div>
+      </div>
+    </div>
+    <div class="story-card">
+      <i class="fas fa-flag story-icon"></i>
+      <h3>Rwanda's Plastic-Free Nation</h3>
+      <p>Complete ban on plastic bags since 2008, becoming one of the cleanest countries in Africa.</p>
+      <div class="story-stats">
+        <div class="story-stat">
+          <div class="story-stat-number">100%</div>
+          <div class="story-stat-label">Ban Success</div>
+        </div>
+        <div class="story-stat">
+          <div class="story-stat-number">15</div>
+          <div class="story-stat-label">Years Clean</div>
+        </div>
+      </div>
+    </div>
+    <div class="story-card">
+      <i class="fas fa-store-alt story-icon"></i>
+      <h3>Zero-Waste Stores Movement</h3>
+      <p>Growing network of package-free stores worldwide, eliminating packaging waste.</p>
+      <div class="story-stats">
+        <div class="story-stat">
+          <div class="story-stat-number">2000+</div>
+          <div class="story-stat-label">Stores Global</div>
+        </div>
+        <div class="story-stat">
+          <div class="story-stat-number">50+</div>
+          <div class="story-stat-label">Countries</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>About EcoGuard</h3>
+      <p>We're dedicated to reducing plastic pollution and protecting our environment through education and action.</p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="problem.html">Problem</a></li>
+        <li><a href="impact.html">Impact</a></li>
+        <li><a href="calculator.html">Calculator</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h3>Resources</h3>
+      <ul>
+        <li><a href="#">Research</a></li>
+        <li><a href="#">Guides</a></li>
+        <li><a href="#">Events</a></li>
+        <li><a href="#">Partners</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h3>Contact</h3>
+      <p><i class="fas fa-envelope"></i> info@ecoguard.org</p>
+      <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+      <p><i class="fas fa-map-marker-alt"></i> 123 Green Street, Eco City</p>
+    </div>
+  </div>
+  <div class="copyright">
+    &copy; 2025 EcoGuard | Built for Digital Fest | All Rights Reserved
+  </div>
+</footer>
+
+<button id="topBtn" onclick="window.scrollTo(0,0)">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+// Theme Toggle
+const themeToggle = document.getElementById('themeToggle');
+const body = document.body;
+const themeIcon = themeToggle.querySelector('i');
+
+// Check for saved theme preference
+const currentTheme = localStorage.getItem('theme') || 'light';
+if (currentTheme === 'dark') {
+  body.setAttribute('data-theme', 'dark');
+  themeIcon.classList.replace('fa-moon', 'fa-sun');
+}
+
+themeToggle.addEventListener('click', () => {
+  if (body.getAttribute('data-theme') === 'dark') {
+    body.removeAttribute('data-theme');
+    themeIcon.classList.replace('fa-sun', 'fa-moon');
+    localStorage.setItem('theme', 'light');
+  } else {
+    body.setAttribute('data-theme', 'dark');
+    themeIcon.classList.replace('fa-moon', 'fa-sun');
+    localStorage.setItem('theme', 'dark');
+  }
+});
+
+// Mobile Navigation
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+
+hamburger.addEventListener('click', () => {
+  navLinks.classList.toggle('active');
+});
+
+// Navbar scroll effect
+window.addEventListener('scroll', () => {
+  const navbar = document.getElementById('navbar');
+  if (window.scrollY > 50) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+  
+  // Show/hide scroll to top button
+  const topBtn = document.getElementById('topBtn');
+  if (window.scrollY > 300) {
+    topBtn.style.display = 'block';
+  } else {
+    topBtn.style.display = 'none';
+  }
+});
+
+// Tab functionality
+function showTab(tabName) {
+  // Hide all tab contents
+  document.querySelectorAll('.tab-content').forEach(content => {
+    content.classList.remove('active');
+  });
+  
+  // Remove active class from all tab buttons
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.classList.remove('active');
+  });
+  
+  // Show selected tab content
+  document.getElementById(tabName).classList.add('active');
+  
+  // Add active class to clicked button
+  event.target.classList.add('active');
+}
+
+// Smooth scrolling for navigation links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({
+        behavior: 'smooth'
+      });
+    }
+    
+    // Close mobile menu if open
+    navLinks.classList.remove('active');
+  });
+});
+
+// Intersection Observer for steps
+const observerOptions = {
+  threshold: 0.1,
+  rootMargin: '0px 0px -100px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.step').forEach(step => {
+  observer.observe(step);
+});
+</script>
+</body>
+</html>
